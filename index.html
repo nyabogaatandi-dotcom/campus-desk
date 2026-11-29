@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Campus Desk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: phone-first service app. Three tabs under a bottom bar: Order desk (home), Cyber Corner (help requests), Free CV maker. */
+:root {
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --bg: #F2F5F1;
+  --surface: #FFFFFF;
+  --surface-2: #E7EEE6;
+  --fg: #14231B;
+  --muted: #52645A;
+  --line: #D3DDD2;
+  --accent: #0B7A4A;
+  --accent-fg: #FFFFFF;
+  --amber: #F2B31B;
+  --amber-fg: #2A1F00;
+  --danger: #B42318;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1813; --surface: #15231C; --surface-2: #1C2D24; --fg: #E7F0E9; --muted: #9DB0A4;
+    --line: #2A3E33; --accent: #3FD38D; --accent-fg: #06281A; --amber: #F5C542; --amber-fg: #2A1F00; --danger: #FF8A7A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1813; --surface: #15231C; --surface-2: #1C2D24; --fg: #E7F0E9; --muted: #9DB0A4;
+  --line: #2A3E33; --accent: #3FD38D; --accent-fg: #06281A; --amber: #F5C542; --amber-fg: #2A1F00; --danger: #FF8A7A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  padding-block: 18px 104px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.55rem; font-weight: 700; }
+h3 { font-size: 1.02rem; font-weight: 500; }
+p { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mark { width: 38px; height: 38px; border-radius: 8px; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 1rem; flex: none; }
+.brand-name { font-family: var(--display); font-weight: 700; font-size: 1.15rem; line-height: 1.1; }
+.brand-sub { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.04em; }
+.pill { font-family: var(--mono); font-size: 0.7rem; border: 1px solid var(--line); background: var(--surface); padding: 4px 10px; border-radius: 999px; color: var(--muted); }
+
+.hero { display: flex; flex-direction: column; gap: 12px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: 0.8rem; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: var(--surface-2); color: var(--fg); }
+.tag.hot { background: var(--amber); color: var(--amber-fg); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.item:first-child { border-top: 0; padding-top: 0; }
+.item:last-child { padding-bottom: 0; }
+.item-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.item-info p { font-size: 0.85rem; color: var(--muted); }
+.item-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.price { font-family: var(--mono); font-weight: 500; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.stepper { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.stepper button { width: 40px; height: 38px; border: 0; background: transparent; color: var(--fg); font-size: 1.2rem; font-family: var(--body); cursor: pointer; }
+.stepper button:active { background: var(--surface-2); }
+.qty { min-width: 28px; text-align: center; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.sum { display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; }
+.sum-row { display: flex; justify-content: space-between; gap: 12px; }
+.sum-row span:last-child { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sum-total { border-top: 1px dashed var(--line); padding-top: 8px; font-weight: 600; }
+.empty { color: var(--muted); font-size: 0.9rem; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label, .legend { font-size: 0.82rem; font-weight: 600; }
+input[type="text"], textarea, select {
+  width: 100%; font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0;
+}
+textarea { resize: vertical; min-height: 84px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 46px; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-fg); font: 600 0.95rem var(--body); text-decoration: none; cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:active { transform: translateY(1px); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-row .btn { flex: 1 1 180px; }
+
+.status { font-size: 0.86rem; min-height: 1.2em; }
+.status.err { color: var(--danger); }
+.status.ok { color: var(--accent); }
+.fallback { font-family: var(--mono); font-size: 0.8rem; min-height: 140px; }
+
+.term { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-family: var(--mono); font-size: 0.82rem; display: flex; flex-direction: column; gap: 2px; }
+.term .prompt { color: var(--accent); }
+.cursor { display: inline-block; width: 0.55em; height: 1em; background: var(--accent); vertical-align: text-bottom; margin-left: 3px; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .btn:active { transform: none; } }
+
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip span { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 0.88rem; font-weight: 500; cursor: pointer; }
+.chip input:checked + span { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.note { font-size: 0.84rem; color: var(--muted); border-left: 3px solid var(--amber); padding-left: 10px; }
+.sample { font-size: 0.84rem; color: var(--muted); }
+
+.paper { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; overflow-wrap: anywhere; }
+.paper h3.cv-name { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.01em; }
+.cv-role { color: var(--accent); font-weight: 600; }
+.cv-contact { font-size: 0.82rem; color: var(--muted); }
+.cv-sec { display: flex; flex-direction: column; gap: 4px; }
+.cv-sec h4 { margin: 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid var(--line); padding-bottom: 3px; color: var(--muted); }
+.cv-sec ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; font-size: 0.9rem; }
+.cv-sec p { font-size: 0.9rem; }
+.skillrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.skillrow span { font-size: 0.8rem; background: var(--surface-2); padding: 2px 8px; border-radius: 5px; }
+
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding: 0 max(16px, env(safe-area-inset-left, 0px)) env(safe-area-inset-bottom, 0px) max(16px, env(safe-area-inset-right, 0px));
+}
+.tabs-in { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+.tabs a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 56px; text-align: center; text-decoration: none; color: var(--muted); font: 600 0.82rem var(--display); }
+.tabs a[aria-current="page"] { color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
+.badge { background: var(--amber); color: var(--amber-fg); font-family: var(--mono); font-size: 0.7rem; min-width: 20px; padding: 1px 6px; border-radius: 999px; }
+.foot { font-size: 0.78rem; color: var(--muted); text-align: center; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">CD</div>
+      <div>
+        <div class="brand-name">Campus Desk</div>
+        <div class="brand-sub">MASENO UNIVERSITY &middot; KISUMU</div>
+      </div>
+    </div>
+    <span class="pill">Orders via WhatsApp</span>
+  </header>
+
+  <main>
+    <!-- ORDER DESK -->
+    <section id="view-order" aria-labelledby="h-order" style="display:flex;flex-direction:column;gap:20px">
+      <div class="hero">
+        <p class="eyebrow">Order desk</p>
+        <h1 id="h-order">Pick what you need. Get it in 24 hours.</h1>
+        <p class="muted">CVs, flyers, logos and writing help from a Maseno student. Choose your items, then send the order on WhatsApp.</p>
+        <div class="tags">
+          <span class="tag hot">From KSh 200</span>
+          <span class="tag">Half upfront by M-Pesa</span>
+          <span class="tag">First 5 customers: 20% off</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="font-size:1.15rem">What's available</h2>
+        <ul class="list" id="items"></ul>
+      </div>
+
+      <div class="panel">
+        <h2 style="font-size:1.15rem">Your order</h2>
+        <div class="sum" id="sum" aria-live="polite"></div>
+        <div class="grid2">
+          <div class="field">
+            <label for="o-name">Your name</label>
+            <input type="text" id="o-name" autocomplete="name" placeholder="e.g. Brian Otieno">
+          </div>
+          <div class="field">
+            <label for="o-deadline">When do you need it?</label>
+            <select id="o-deadline">
+              <option>Within 24 hours</option>
+              <option>In 2 to 3 days</option>
+              <option>This week</option>
+              <option>No rush</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="o-note">Anything I should know (optional)</label>
+          <textarea id="o-note" placeholder="Course, job you are applying for, event date, colours you like"></textarea>
+        </div>
+        <a class="btn" id="send-order" href="https://wa.me/" target="_blank" rel="noopener">Send order on WhatsApp</a>
+        <p class="status" id="order-status" role="status"></p>
+        <textarea class="fallback" id="order-fallback" readonly hidden aria-label="Order message to copy"></textarea>
+        <p class="note">You pay half by M-Pesa to start the work and the rest when it is delivered. I confirm the final price on WhatsApp first. Pay to M-Pesa number <strong style="font-family:var(--mono)">0707 209 247</strong> only after we agree on the price.</p>
+      </div>
+    </section>
+
+    <!-- CYBER CORNER -->
+    <section id="view-help-desk" aria-labelledby="h-help" hidden style="display:flex;flex-direction:column;gap:20px">
+      <div class="hero">
+        <p class="eyebrow">Help desk</p>
+        <h2 id="h-help">Cyber Corner</h2>
+        <div class="term" aria-hidden="true">
+          <span><span class="prompt">$</span> cyber-corner --open</span>
+          <span><span class="prompt">&gt;</span> what do you need help with?<span class="cursor"></span></span>
+        </div>
+        <p class="muted">Tell me what you need. I reply on WhatsApp with a price and a time before you pay anything.</p>
+      </div>
+
+      <form class="panel" id="help-form" novalidate>
+        <fieldset>
+          <legend class="legend">Type of help</legend>
+          <div class="chips" id="service-chips"></div>
+        </fieldset>
+        <div class="grid2">
+          <div class="field">
+            <label for="h-name">Your name</label>
+            <input type="text" id="h-name" autocomplete="name" placeholder="e.g. Faith Achieng">
+          </div>
+          <div class="field">
+            <label for="h-deadline">Deadline</label>
+            <select id="h-deadline">
+              <option>Today</option>
+              <option>In 2 to 3 days</option>
+              <option>This week</option>
+              <option>Flexible</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="h-details">What do you need?</label>
+          <textarea id="h-details" placeholder="Example: a poster for our club's end-of-semester event, blue and white, A4"></textarea>
+        </div>
+        <a class="btn" id="send-help" href="https://wa.me/" target="_blank" rel="noopener">Send request on WhatsApp</a>
+        <p class="status" id="help-status" role="status"></p>
+        <textarea class="fallback" id="help-fallback" readonly hidden aria-label="Request message to copy"></textarea>
+        <p class="note">I help you write, design and format your own work. I do not write graded assignments or exams for students.</p>
+      </form>
+    </section>
+
+    <!-- CV MAKER -->
+    <section id="view-cv-maker" aria-labelledby="h-cv" hidden style="display:flex;flex-direction:column;gap:20px">
+      <div class="hero">
+        <p class="eyebrow">Free tool</p>
+        <h2 id="h-cv">CV maker</h2>
+        <p class="muted">Fill in your details and watch your CV build. Copy the text for free, or send it to me and I will turn it into a designed CV.</p>
+      </div>
+
+      <div class="panel">
+        <p class="sample" id="cv-sample">Sample details are shown. Replace them with yours.</p>
+        <div class="grid2">
+          <div class="field"><label for="cv-name">Full name</label><input type="text" id="cv-name" autocomplete="name"></div>
+          <div class="field"><label for="cv-role">Job title or course</label><input type="text" id="cv-role"></div>
+          <div class="field"><label for="cv-phone">Phone</label><input type="text" id="cv-phone" autocomplete="tel"></div>
+          <div class="field"><label for="cv-email">Email</label><input type="text" id="cv-email" autocomplete="email"></div>
+        </div>
+        <div class="field"><label for="cv-loc">Location</label><input type="text" id="cv-loc"></div>
+        <div class="field"><label for="cv-sum">Profile (2 or 3 sentences)</label><textarea id="cv-sum"></textarea></div>
+        <div class="field"><label for="cv-skills">Skills (separate with commas)</label><textarea id="cv-skills" style="min-height:64px"></textarea></div>
+        <div class="field"><label for="cv-edu">Education (one per line)</label><textarea id="cv-edu"></textarea></div>
+        <div class="field"><label for="cv-exp">Experience (one per line)</label><textarea id="cv-exp"></textarea></div>
+        <button type="button" class="btn ghost" id="cv-clear">Clear sample and start fresh</button>
+      </div>
+
+      <div class="paper" id="cv-preview" aria-label="CV preview"></div>
+
+      <div class="panel">
+        <div class="btn-row">
+          <button type="button" class="btn ghost" id="cv-copy">Copy CV text</button>
+          <a class="btn" id="cv-polish" href="https://wa.me/" target="_blank" rel="noopener">Get it designed (KSh 300)</a>
+        </div>
+        <p class="status" id="cv-status" role="status"></p>
+        <textarea class="fallback" id="cv-fallback" readonly hidden aria-label="CV text to copy"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <p class="foot">Campus Desk &middot; Maseno University, Kenya</p>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs-in">
+    <a href="#order" id="tab-order">Order <span class="badge" id="badge" hidden>0</span></a>
+    <a href="#help-desk" id="tab-help-desk">Cyber Corner</a>
+    <a href="#cv-maker" id="tab-cv-maker">CV maker</a>
+  </div>
+</nav>
+
+<script>
+(function () {
+  // Owner settings. Add the WhatsApp number in international format without +, e.g. "254712345678".
+  var CONFIG = { whatsapp: "254707209247" };
+
+  var ITEMS = [
+    { id: "cv", name: "Professional CV", desc: "One or two clean pages for jobs, attachments and scholarships.", price: 300 },
+    { id: "cover", name: "Cover letter", desc: "Written for the role or programme you are applying to.", price: 200 },
+    { id: "bundle", name: "CV + cover letter", desc: "Both documents with a matching design.", price: 450 },
+    { id: "linkedin", name: "LinkedIn makeover", desc: "Headline, About section and skills rewritten.", price: 300 },
+    { id: "flyer", name: "Poster or flyer", desc: "For events, clubs, churches and small businesses.", price: 500 },
+    { id: "logo", name: "Business logo", desc: "A simple, clean logo for your business or club.", price: 700 },
+    { id: "edit", name: "Proofreading", desc: "Fix grammar and flow in your own writing, up to 5 pages.", price: 200 }
+  ];
+  var SERVICES = ["Design", "Writing", "Typing", "Proofreading", "Online applications", "Formatting"];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var money = function (n) { return "KSh " + n.toLocaleString("en-KE"); };
+  function mk(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function say(el, msg, isErr) { el.textContent = msg; el.className = "status " + (isErr ? "err" : "ok"); }
+
+  function copyText(text, status, fallback, okMsg) {
+    function fail() {
+      if (fallback) { fallback.hidden = false; fallback.value = text; fallback.focus(); fallback.select(); }
+      say(status, "Could not copy automatically. Select the text below and copy it.", true);
+    }
+    try {
+      if (window.Android && window.Android.copy) { window.Android.copy(text); if (fallback) fallback.hidden = true; say(status, okMsg, false); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (fallback) fallback.hidden = true;
+          say(status, okMsg, false);
+        }, fail);
+      } else { fail(); }
+    } catch (e) { fail(); }
+  }
+
+  function bindSend(a, build, status, fallback) {
+    a.addEventListener("click", function (e) {
+      var r = build();
+      if (r.error) { e.preventDefault(); say(status, r.error, true); return; }
+      if (!CONFIG.whatsapp) {
+        e.preventDefault();
+        copyText(r.text, status, fallback, "The WhatsApp number is not set up yet, so your message was copied. Paste it into WhatsApp.");
+        return;
+      }
+      a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(r.text);
+      say(status, "Opening WhatsApp. Press send there to finish.", false);
+    });
+  }
+
+  /* ---------- Order desk ---------- */
+  var qty = {}, qtyEls = {};
+  ITEMS.forEach(function (it) { qty[it.id] = 0; });
+
+  function buildItems() {
+    var ul = $("items");
+    ITEMS.forEach(function (it) {
+      var li = mk("li", "item");
+      var info = mk("div", "item-info");
+      info.appendChild(mk("h3", "", it.name));
+      info.appendChild(mk("p", "", it.desc));
+      var side = mk("div", "item-side");
+      side.appendChild(mk("span", "price", money(it.price)));
+      var st = mk("div", "stepper");
+      var minus = mk("button", "", "−");
+      minus.type = "button";
+      minus.setAttribute("aria-label", "Remove one " + it.name);
+      var out = mk("span", "qty", "0");
+      var plus = mk("button", "", "+");
+      plus.type = "button";
+      plus.setAttribute("aria-label", "Add one " + it.name);
+      minus.addEventListener("click", function () { if (qty[it.id] > 0) { qty[it.id]--; refresh(); } });
+      plus.addEventListener("click", function () { if (qty[it.id] < 20) { qty[it.id]++; refresh(); } });
+      st.appendChild(minus); st.appendChild(out); st.appendChild(plus);
+      side.appendChild(st);
+      qtyEls[it.id] = out;
+      li.appendChild(info); li.appendChild(side);
+      ul.appendChild(li);
+    });
+  }
+
+  function picked() { return ITEMS.filter(function (i) { return qty[i.id] > 0; }); }
+  function total() { return picked().reduce(function (s, i) { return s + i.price * qty[i.id]; }, 0); }
+
+  function refresh() {
+    ITEMS.forEach(function (it) { qtyEls[it.id].textContent = qty[it.id]; });
+    var sum = $("sum");
+    sum.textContent = "";
+    var p = picked();
+    if (!p.length) {
+      sum.appendChild(mk("p", "empty", "Nothing picked yet. Tap + next to an item above."));
+    } else {
+      p.forEach(function (i) {
+        var row = mk("div", "sum-row");
+        row.appendChild(mk("span", "", qty[i.id] + " × " + i.name));
+        row.appendChild(mk("span", "", money(i.price * qty[i.id])));
+        sum.appendChild(row);
+      });
+      var t = mk("div", "sum-row sum-total");
+      t.appendChild(mk("span", "", "Total"));
+      t.appendChild(mk("span", "", money(total())));
+      sum.appendChild(t);
+    }
+    var count = p.reduce(function (s, i) { return s + qty[i.id]; }, 0);
+    $("badge").hidden = count === 0;
+    $("badge").textContent = count;
+  }
+
+  bindSend($("send-order"), function () {
+    var p = picked();
+    var name = $("o-name").value.trim();
+    if (!p.length) return { error: "Pick at least one item first." };
+    if (!name) return { error: "Add your name so I know who is ordering." };
+    var lines = ["Hello, I'd like to order from Campus Desk:"];
+    p.forEach(function (i) { lines.push("- " + qty[i.id] + " x " + i.name + ": " + money(i.price * qty[i.id])); });
+    lines.push("Total: " + money(total()));
+    lines.push("Name: " + name);
+    lines.push("Needed: " + $("o-deadline").value);
+    var note = $("o-note").value.trim();
+    if (note) lines.push("Notes: " + note);
+    return { text: lines.join("\n") };
+  }, $("order-status"), $("order-fallback"));
+
+  /* ---------- Cyber Corner ---------- */
+  function buildChips() {
+    var box = $("service-chips");
+    SERVICES.forEach(function (s, idx) {
+      var label = mk("label", "chip");
+      var input = document.createElement("input");
+      input.type = "radio"; input.name = "service"; input.value = s; input.id = "svc-" + idx;
+      if (idx === 0) input.checked = true;
+      label.appendChild(input);
+      label.appendChild(mk("span", "", s));
+      box.appendChild(label);
+    });
+  }
+
+  $("help-form").addEventListener("submit", function (e) { e.preventDefault(); });
+  bindSend($("send-help"), function () {
+    var name = $("h-name").value.trim();
+    var details = $("h-details").value.trim();
+    var svc = document.querySelector('input[name="service"]:checked');
+    if (!name) return { error: "Add your name so I know who to reply to." };
+    if (!details) return { error: "Tell me a little about what you need." };
+    var lines = [
+      "Hello, I need help from Cyber Corner:",
+      "Type: " + (svc ? svc.value : "Other"),
+      "Deadline: " + $("h-deadline").value,
+      "Details: " + details,
+      "Name: " + name
+    ];
+    return { text: lines.join("\n") };
+  }, $("help-status"), $("help-fallback"));
+
+  /* ---------- CV maker ---------- */
+  var SAMPLE = {
+    "cv-name": "Amina Wanjiku",
+    "cv-role": "Education Graduate (BSc Education, Arts)",
+    "cv-phone": "0712 345 678",
+    "cv-email": "amina.sample@example.com",
+    "cv-loc": "Kisumu, Kenya",
+    "cv-sum": "Final-year education student at Maseno University with strong written communication and classroom practice experience. Looking for an attachment or entry-level teaching role.",
+    "cv-skills": "Lesson planning, Public speaking, Microsoft Word, Canva, Teamwork",
+    "cv-edu": "BSc Education (Arts), Maseno University, 2022 to 2026\nKCSE, Sample High School, 2021, Mean grade B+",
+    "cv-exp": "Teaching practice, Sample Secondary School, 2026: taught English to Form 2 and Form 3\nVolunteer tutor, Maseno community, 2025: weekly revision sessions"
+  };
+  var CV_IDS = Object.keys(SAMPLE);
+  function val(id) { return $(id).value.trim(); }
+  function lines(id) { return $(id).value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean); }
+  function skills() { return $("cv-skills").value.split(/[,\n]/).map(function (s) { return s.trim(); }).filter(Boolean); }
+
+  function section(title, node) {
+    var s = mk("div", "cv-sec");
+    s.appendChild(mk("h4", "", title));
+    s.appendChild(node);
+    return s;
+  }
+  function bullets(arr) {
+    var ul = document.createElement("ul");
+    arr.forEach(function (t) { ul.appendChild(mk("li", "", t)); });
+    return ul;
+  }
+
+  function renderCV() {
+    var box = $("cv-preview");
+    box.textContent = "";
+    box.appendChild(mk("h3", "cv-name", val("cv-name") || "Your Name"));
+    if (val("cv-role")) box.appendChild(mk("div", "cv-role", val("cv-role")));
+    var contact = [val("cv-phone"), val("cv-email"), val("cv-loc")].filter(Boolean).join("  |  ");
+    if (contact) box.appendChild(mk("div", "cv-contact", contact));
+    if (val("cv-sum")) box.appendChild(section("Profile", mk("p", "", val("cv-sum"))));
+    var sk = skills();
+    if (sk.length) {
+      var row = mk("div", "skillrow");
+      sk.forEach(function (s) { row.appendChild(mk("span", "", s)); });
+      box.appendChild(section("Skills", row));
+    }
+    if (lines("cv-edu").length) box.appendChild(section("Education", bullets(lines("cv-edu"))));
+    if (lines("cv-exp").length) box.appendChild(section("Experience", bullets(lines("cv-exp"))));
+  }
+
+  function cvText() {
+    var out = [];
+    out.push((val("cv-name") || "YOUR NAME").toUpperCase());
+    if (val("cv-role")) out.push(val("cv-role"));
+    var contact = [val("cv-phone"), val("cv-email"), val("cv-loc")].filter(Boolean).join(" | ");
+    if (contact) out.push(contact);
+    if (val("cv-sum")) { out.push("", "PROFILE", val("cv-sum")); }
+    if (skills().length) { out.push("", "SKILLS", skills().join(", ")); }
+    if (lines("cv-edu").length) { out.push("", "EDUCATION"); lines("cv-edu").forEach(function (l) { out.push("- " + l); }); }
+    if (lines("cv-exp").length) { out.push("", "EXPERIENCE"); lines("cv-exp").forEach(function (l) { out.push("- " + l); }); }
+    return out.join("\n");
+  }
+
+  function fillCV(data) {
+    CV_IDS.forEach(function (id) { $(id).value = data ? data[id] : ""; });
+    renderCV();
+  }
+  CV_IDS.forEach(function (id) {
+    $(id).addEventListener("input", function () { $("cv-sample").hidden = true; renderCV(); });
+  });
+  $("cv-clear").addEventListener("click", function () { fillCV(null); $("cv-sample").hidden = true; $("cv-name").focus(); });
+  $("cv-copy").addEventListener("click", function () {
+    copyText(cvText(), $("cv-status"), $("cv-fallback"), "CV text copied. Paste it into Word or WhatsApp.");
+  });
+  bindSend($("cv-polish"), function () {
+    if (!val("cv-name")) return { error: "Add your name to the CV first." };
+    var body = cvText();
+    if (body.length > 1400) body = body.slice(0, 1400) + "...";
+    return { text: "Hello, please turn this CV into a designed one (KSh 300):\n\n" + body };
+  }, $("cv-status"), $("cv-fallback"));
+
+  /* ---------- Tabs ---------- */
+  var VIEWS = { "order": $("view-order"), "help-desk": $("view-help-desk"), "cv-maker": $("view-cv-maker") };
+  function route() {
+    var key = location.hash.replace("#", "");
+    if (!VIEWS[key]) key = "order";
+    Object.keys(VIEWS).forEach(function (k) {
+      VIEWS[k].hidden = k !== key;
+      var tab = $("tab-" + k);
+      if (k === key) tab.setAttribute("aria-current", "page"); else tab.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+
+  buildItems();
+  buildChips();
+  fillCV(SAMPLE);
+  refresh();
+  route();
+})();
+</script>
+
+</body>
+</html>
