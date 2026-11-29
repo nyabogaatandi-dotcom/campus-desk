@@ -16,7 +16,7 @@ jobs:
           gradle-version: '8.9'
       - name: Create Android project
         run: |
-          mkdir -p src/main/java/com/campusdesk/app src/main/assets
+          mkdir -p src/main/java/com/campusdesk/app src/main/assets src/main/res/values src/main/res/drawable src/main/res/mipmap-anydpi-v26
           cp index.html src/main/assets/index.html
           cat > settings.gradle <<'EOF'
           rootProject.name = 'campusdesk'
@@ -33,10 +33,10 @@ jobs:
             compileSdk 34
             defaultConfig {
               applicationId 'com.campusdesk.app'
-              minSdk 24
+              minSdk 26
               targetSdk 34
-              versionCode 1
-              versionName '1.0'
+              versionCode 2
+              versionName '1.1'
             }
             compileOptions {
               sourceCompatibility JavaVersion.VERSION_17
@@ -44,11 +44,42 @@ jobs:
             }
           }
           EOF
+          cat > src/main/res/values/colors.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+            <color name="ic_bg">#0B7A4A</color>
+          </resources>
+          EOF
+          cat > src/main/res/drawable/ic_fg.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+            android:width="108dp"
+            android:height="108dp"
+            android:viewportWidth="108"
+            android:viewportHeight="108">
+            <path
+              android:pathData="M68.14,39.86 A20,20 0 1 0 68.14,68.14"
+              android:strokeColor="#FFFFFF"
+              android:strokeWidth="9"
+              android:strokeLineCap="round"
+              android:fillColor="#00000000"/>
+            <path
+              android:pathData="M67,54 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"
+              android:fillColor="#F2B31B"/>
+          </vector>
+          EOF
+          cat > src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            <background android:drawable="@color/ic_bg"/>
+            <foreground android:drawable="@drawable/ic_fg"/>
+          </adaptive-icon>
+          EOF
           cat > src/main/AndroidManifest.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.INTERNET"/>
-            <application android:label="Campus Desk" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+            <application android:label="Campus Desk" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
               <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
                 <intent-filter>
                   <action android:name="android.intent.action.MAIN"/>
@@ -80,6 +111,7 @@ jobs:
             @Override
             protected void onCreate(Bundle savedInstanceState) {
               super.onCreate(savedInstanceState);
+              getWindow().setStatusBarColor(0xFF0B7A4A);
               web = new WebView(this);
               setContentView(web);
               WebSettings s = web.getSettings();
