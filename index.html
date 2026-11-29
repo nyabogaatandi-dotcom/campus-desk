@@ -59,7 +59,12 @@ p { margin: 0; }
 
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.mark { width: 38px; height: 38px; border-radius: 8px; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 1rem; flex: none; }
+.mark { width: 46px; height: 46px; border-radius: 11px; flex: none; display: block; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.step { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 0.86rem; font-weight: 500; }
+.step b { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-family: var(--mono); font-size: 0.78rem; }
+.contact { display: flex; flex-direction: column; gap: 10px; }
+.contact .num { font-family: var(--mono); font-size: 0.95rem; font-weight: 500; }
 .brand-name { font-family: var(--display); font-weight: 700; font-size: 1.15rem; line-height: 1.1; }
 .brand-sub { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.04em; }
 .pill { font-family: var(--mono); font-size: 0.7rem; border: 1px solid var(--line); background: var(--surface); padding: 4px 10px; border-radius: 999px; color: var(--muted); }
@@ -159,7 +164,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-d
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <div class="mark" aria-hidden="true">CD</div>
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B7A4A"/><path d="M41.9,22.1 A14,14 0 1 0 41.9,41.9" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><circle cx="45" cy="32" r="3.6" fill="#F2B31B"/></svg>
       <div>
         <div class="brand-name">Campus Desk</div>
         <div class="brand-sub">MASENO UNIVERSITY &middot; KISUMU</div>
@@ -179,6 +184,11 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-d
           <span class="tag hot">From KSh 200</span>
           <span class="tag">Half upfront by M-Pesa</span>
           <span class="tag">First 5 customers: 20% off</span>
+        </div>
+        <div class="steps">
+          <div class="step"><b>1</b><span>Pick your items</span></div>
+          <div class="step"><b>2</b><span>Send on WhatsApp</span></div>
+          <div class="step"><b>3</b><span>Get it in 24 hours</span></div>
         </div>
       </div>
 
@@ -213,6 +223,13 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-d
         <p class="status" id="order-status" role="status"></p>
         <textarea class="fallback" id="order-fallback" readonly hidden aria-label="Order message to copy"></textarea>
         <p class="note">You pay half by M-Pesa to start the work and the rest when it is delivered. I confirm the final price on WhatsApp first. Pay to M-Pesa number <strong style="font-family:var(--mono)">0707 209 247</strong> only after we agree on the price.</p>
+      </div>
+
+      <div class="panel contact">
+        <h2 style="font-size:1.15rem">Have a question first?</h2>
+        <p class="muted">Chat with me before you order. I reply on WhatsApp.</p>
+        <p class="num">0707 209 247</p>
+        <a class="btn ghost" href="https://wa.me/254707209247?text=Hello%20Campus%20Desk%2C%20I%20have%20a%20question." target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
     </section>
 
@@ -296,7 +313,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-d
     </section>
   </main>
 
-  <p class="foot">Campus Desk &middot; Maseno University, Kenya</p>
+  <p class="foot">Campus Desk &middot; Maseno University, Kenya &middot; 0707 209 247</p>
 </div>
 
 <nav class="tabs" aria-label="Sections">
