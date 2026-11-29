@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B7A4A">
+<link rel="icon" type="image/png" href="icon-192.png">
 <title>Campus Desk</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -170,7 +173,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-d
         <div class="brand-sub">MASENO UNIVERSITY &middot; KISUMU</div>
       </div>
     </div>
-    <span class="pill">Orders via WhatsApp</span>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" id="install-btn" hidden style="min-height:38px;padding:6px 14px">Install app</button><span class="pill">Orders via WhatsApp</span></div>
   </header>
 
   <main>
@@ -584,5 +587,19 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-d
 })();
 </script>
 
+<script>
+(function () {
+  if (location.protocol.indexOf("http") !== 0) return;
+  if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
+  var deferred = null, btn = document.getElementById("install-btn");
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; btn.hidden = false; });
+  btn.addEventListener("click", function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; btn.hidden = true; });
+  });
+  window.addEventListener("appinstalled", function () { btn.hidden = true; });
+})();
+</script>
 </body>
 </html>
