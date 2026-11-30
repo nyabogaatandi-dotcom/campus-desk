@@ -155,11 +155,15 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-d
   background: var(--surface); border-top: 1px solid var(--line);
   padding: 0 max(16px, env(safe-area-inset-left, 0px)) env(safe-area-inset-bottom, 0px) max(16px, env(safe-area-inset-right, 0px));
 }
-.tabs-in { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
-.tabs a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 56px; text-align: center; text-decoration: none; color: var(--muted); font: 600 0.82rem var(--display); }
+.tabs-in { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+.tabs a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 56px; text-align: center; text-decoration: none; color: var(--muted); font: 600 0.78rem var(--display); }
 .tabs a[aria-current="page"] { color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
 .badge { background: var(--amber); color: var(--amber-fg); font-family: var(--mono); font-size: 0.7rem; min-width: 20px; padding: 1px 6px; border-radius: 999px; }
 .foot { font-size: 0.78rem; color: var(--muted); text-align: center; }
+.sample-card { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.sample-card svg { display: block; width: 100%; height: auto; }
+.sample-card figcaption { padding: 12px 14px; font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.sample-card figcaption span:last-child { font-family: var(--mono); color: var(--muted); }
 </style>
 
 </head>
@@ -314,6 +318,19 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-d
         <textarea class="fallback" id="cv-fallback" readonly hidden aria-label="CV text to copy"></textarea>
       </div>
     </section>
+    <!-- SAMPLES -->
+    <section id="view-samples" aria-labelledby="h-samples" hidden style="display:flex;flex-direction:column;gap:20px">
+      <div class="hero">
+        <p class="eyebrow">Sample designs</p>
+        <h2 id="h-samples">What you can expect</h2>
+        <p class="muted">Example designs that show the style and quality. Your order is made from your own details and ideas.</p>
+      </div>
+      <figure class="sample-card"><svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample CV design" font-family="Space Grotesk, Inter, sans-serif"><rect width="400" height="520" fill="#FFFFFF"/><rect width="132" height="520" fill="#0B7A4A"/><circle cx="66" cy="64" r="34" fill="#F2B31B"/><text x="66" y="74" text-anchor="middle" font-size="26" font-weight="700" fill="#2A1F00">AW</text><text x="18" y="132" font-size="9" letter-spacing="1.6" fill="#BFE3D0">CONTACT</text><rect x="18" y="142" width="96" height="4" rx="2" fill="#FFFFFF" opacity=".75"/><rect x="18" y="154" width="80" height="4" rx="2" fill="#FFFFFF" opacity=".75"/><rect x="18" y="166" width="90" height="4" rx="2" fill="#FFFFFF" opacity=".75"/><text x="18" y="206" font-size="9" letter-spacing="1.6" fill="#BFE3D0">SKILLS</text><rect x="18" y="216" width="90" height="11" rx="2" fill="#FFFFFF" opacity=".2"/><rect x="18" y="232" width="70" height="11" rx="2" fill="#FFFFFF" opacity=".2"/><rect x="18" y="248" width="84" height="11" rx="2" fill="#FFFFFF" opacity=".2"/><rect x="18" y="264" width="60" height="11" rx="2" fill="#FFFFFF" opacity=".2"/><text x="18" y="312" font-size="9" letter-spacing="1.6" fill="#BFE3D0">LANGUAGES</text><rect x="18" y="322" width="70" height="4" rx="2" fill="#FFFFFF" opacity=".75"/><rect x="18" y="334" width="56" height="4" rx="2" fill="#FFFFFF" opacity=".75"/><text x="156" y="66" font-size="26" font-weight="700" fill="#14231B">Amina Wanjiku</text><text x="156" y="88" font-size="12" font-weight="500" fill="#0B7A4A">Education Graduate</text><rect x="156" y="100" width="40" height="3" fill="#F2B31B"/><text x="156" y="136" font-size="9" letter-spacing="1.6" fill="#52645A">PROFILE</text><rect x="156" y="146" width="220" height="5" rx="2" fill="#D3DDD2"/><rect x="156" y="158" width="210" height="5" rx="2" fill="#D3DDD2"/><rect x="156" y="170" width="150" height="5" rx="2" fill="#D3DDD2"/><text x="156" y="210" font-size="9" letter-spacing="1.6" fill="#52645A">EDUCATION</text><text x="156" y="228" font-size="11" font-weight="600" fill="#14231B">BSc Education (Arts)</text><rect x="156" y="238" width="170" height="5" rx="2" fill="#D3DDD2"/><rect x="156" y="250" width="120" height="5" rx="2" fill="#D3DDD2"/><text x="156" y="290" font-size="9" letter-spacing="1.6" fill="#52645A">EXPERIENCE</text><text x="156" y="308" font-size="11" font-weight="600" fill="#14231B">Teaching Practice</text><rect x="156" y="318" width="220" height="5" rx="2" fill="#D3DDD2"/><rect x="156" y="330" width="200" height="5" rx="2" fill="#D3DDD2"/><rect x="156" y="342" width="140" height="5" rx="2" fill="#D3DDD2"/><text x="156" y="374" font-size="11" font-weight="600" fill="#14231B">Volunteer Tutor</text><rect x="156" y="384" width="210" height="5" rx="2" fill="#D3DDD2"/><rect x="156" y="396" width="130" height="5" rx="2" fill="#D3DDD2"/><text x="156" y="438" font-size="9" letter-spacing="1.6" fill="#52645A">REFEREES</text><rect x="156" y="448" width="120" height="5" rx="2" fill="#D3DDD2"/><rect x="156" y="460" width="90" height="5" rx="2" fill="#D3DDD2"/><rect x="156" y="472" width="110" height="5" rx="2" fill="#D3DDD2"/></svg><figcaption><span>Sample CV</span><span>from KSh 300</span></figcaption></figure>
+      <figure class="sample-card"><svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample event poster" font-family="Space Grotesk, Inter, sans-serif"><rect width="400" height="520" fill="#10281D"/><circle cx="330" cy="70" r="150" fill="#16382A"/><circle cx="70" cy="470" r="120" fill="#0B7A4A" opacity=".55"/><circle cx="200" cy="170" r="100" fill="#F2B31B"/><rect x="178" y="110" width="44" height="76" rx="22" fill="#10281D"/><path d="M164,160 Q164,206 200,206 Q236,206 236,160" fill="none" stroke="#10281D" stroke-width="8" stroke-linecap="round"/><line x1="200" y1="206" x2="200" y2="232" stroke="#10281D" stroke-width="8" stroke-linecap="round"/><line x1="178" y1="232" x2="222" y2="232" stroke="#10281D" stroke-width="8" stroke-linecap="round"/><text x="200" y="336" text-anchor="middle" font-size="54" font-weight="700" fill="#FFFFFF">OPEN MIC</text><text x="200" y="388" text-anchor="middle" font-size="54" font-weight="700" fill="#F2B31B">NIGHT</text><text x="200" y="422" text-anchor="middle" font-size="12" letter-spacing="3" fill="#BFE3D0">POETRY · MUSIC · COMEDY</text><rect x="50" y="444" width="300" height="44" rx="8" fill="#FFFFFF"/><text x="200" y="471" text-anchor="middle" font-size="14" font-weight="700" fill="#10281D">THIS FRIDAY · 6 PM · FREE ENTRY</text></svg><figcaption><span>Sample event poster</span><span>from KSh 500</span></figcaption></figure>
+      <figure class="sample-card"><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample logo design" font-family="Space Grotesk, Inter, sans-serif"><rect width="200" height="240" fill="#FFFFFF"/><rect x="200" width="200" height="240" fill="#10281D"/><g transform="translate(100,96)"><circle r="36" fill="#0B7A4A"/><path d="M-20,4 Q-10,-6 0,4 T20,4" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/><path d="M-20,16 Q-10,6 0,16 T20,16" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-12" r="6" fill="#F2B31B"/></g><g transform="translate(300,96)"><circle r="36" fill="#3FD38D"/><path d="M-20,4 Q-10,-6 0,4 T20,4" fill="none" stroke="#10281D" stroke-width="4" stroke-linecap="round"/><path d="M-20,16 Q-10,6 0,16 T20,16" fill="none" stroke="#10281D" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-12" r="6" fill="#F2B31B"/></g><text x="100" y="168" text-anchor="middle" font-size="18" font-weight="700" letter-spacing="1" fill="#14231B">LAKESIDE</text><text x="100" y="190" text-anchor="middle" font-size="12" font-weight="500" letter-spacing="5" fill="#0B7A4A">BITES</text><text x="300" y="168" text-anchor="middle" font-size="18" font-weight="700" letter-spacing="1" fill="#FFFFFF">LAKESIDE</text><text x="300" y="190" text-anchor="middle" font-size="12" font-weight="500" letter-spacing="5" fill="#3FD38D">BITES</text></svg><figcaption><span>Sample logo, light and dark</span><span>from KSh 700</span></figcaption></figure>
+      <figure class="sample-card"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample social media ad" font-family="Space Grotesk, Inter, sans-serif"><rect width="400" height="400" fill="#F2B31B"/><rect x="236" y="48" width="124" height="168" rx="8" fill="#0B7A4A" transform="rotate(-7 298 132)"/><rect x="250" y="60" width="124" height="168" rx="8" fill="#FFFFFF" transform="rotate(7 312 144)"/><g transform="rotate(7 312 144)"><rect x="266" y="78" width="40" height="40" rx="20" fill="#0B7A4A"/><rect x="314" y="84" width="48" height="5" rx="2" fill="#D3DDD2"/><rect x="314" y="98" width="34" height="5" rx="2" fill="#D3DDD2"/><rect x="266" y="134" width="92" height="5" rx="2" fill="#D3DDD2"/><rect x="266" y="148" width="84" height="5" rx="2" fill="#D3DDD2"/><rect x="266" y="162" width="92" height="5" rx="2" fill="#D3DDD2"/><rect x="266" y="176" width="70" height="5" rx="2" fill="#D3DDD2"/><rect x="266" y="190" width="80" height="5" rx="2" fill="#D3DDD2"/></g><text x="32" y="80" font-size="13" font-weight="700" letter-spacing="3" fill="#2A1F00">STUDENT SPECIAL</text><text x="32" y="140" font-size="46" font-weight="700" fill="#14231B">CV +</text><text x="32" y="190" font-size="46" font-weight="700" fill="#14231B">COVER</text><text x="32" y="240" font-size="46" font-weight="700" fill="#14231B">LETTER</text><rect x="32" y="268" width="176" height="52" rx="8" fill="#14231B"/><text x="120" y="304" text-anchor="middle" font-size="26" font-weight="700" fill="#F2B31B">KSh 450</text><text x="32" y="356" font-size="14" font-weight="600" fill="#2A1F00">Ready in 24 hours · Order on WhatsApp</text></svg><figcaption><span>Sample social media ad</span><span>from KSh 500</span></figcaption></figure>
+      <a class="btn" href="#order">Order yours</a>
+    </section>
   </main>
 
   <p class="foot">Campus Desk &middot; Maseno University, Kenya &middot; 0707 209 247</p>
@@ -322,8 +339,9 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-d
 <nav class="tabs" aria-label="Sections">
   <div class="tabs-in">
     <a href="#order" id="tab-order">Order <span class="badge" id="badge" hidden>0</span></a>
-    <a href="#help-desk" id="tab-help-desk">Cyber Corner</a>
+    <a href="#help-desk" id="tab-help-desk">Cyber</a>
     <a href="#cv-maker" id="tab-cv-maker">CV maker</a>
+    <a href="#samples" id="tab-samples">Samples</a>
   </div>
 </nav>
 
@@ -566,7 +584,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-d
   }, $("cv-status"), $("cv-fallback"));
 
   /* ---------- Tabs ---------- */
-  var VIEWS = { "order": $("view-order"), "help-desk": $("view-help-desk"), "cv-maker": $("view-cv-maker") };
+  var VIEWS = { "order": $("view-order"), "help-desk": $("view-help-desk"), "cv-maker": $("view-cv-maker"), "samples": $("view-samples") };
   function route() {
     var key = location.hash.replace("#", "");
     if (!VIEWS[key]) key = "order";
