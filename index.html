@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B7A4A">
-<meta name="description" content="Campus Desk: CVs, cover letters, posters, logos, business cards and websites for students at Maseno University and beyond.">
+<meta name="description" content="Affordable CV, design, document and website services for students and small businesses. Browse services, request a quote and track your Campus Desk order.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Campus Desk | Student Digital Services">
+<meta property="og:description" content="CVs, designs, document support and simple websites. Choose a service and request a quote on WhatsApp.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nyabogaatandi-dotcom.github.io/campus-desk/">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -304,9 +309,40 @@ details.acc ul { margin: 0; padding-left: 18px; display: flex; flex-direction: c
   .cv-scale-wrap { height: auto !important; overflow: visible !important; border: 0; border-radius: 0; }
   .cv { transform: none !important; width: 210mm; min-height: 297mm; }
 }
+
+/* Campus Desk refinement layer */
+.skip-link { position: fixed; left: 12px; top: 8px; z-index: 120; transform: translateY(-160%); background: var(--surface); color: var(--fg); border: 2px solid var(--accent); border-radius: 9px; padding: 10px 14px; font-weight: 700; text-decoration: none; }
+.skip-link:focus { transform: translateY(0); }
+button, input, textarea, select { font-family: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.btn, .chip, .icon-btn, .bot-chip { transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease; }
+.btn:hover { box-shadow: 0 7px 18px rgba(11,122,74,.16); }
+.chip:hover, .icon-btn:hover { border-color: var(--accent); }
+.card { box-shadow: 0 1px 2px rgba(20,35,27,.025); }
+.svc { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.svc:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.trust-panel { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.trust-panel > div { display: grid; grid-template-columns: 34px 1fr; column-gap: 9px; align-items: center; min-width: 0; }
+.trust-icon { grid-row: span 2; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--surface-2); color: var(--accent); font-weight: 800; }
+.trust-panel b { font-size: .84rem; line-height: 1.25; }
+.trust-panel small { color: var(--muted); font-size: .72rem; line-height: 1.35; }
+.result-count { font-size: .82rem; min-height: 1.2em; }
+.folio figure:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.field input:focus, .field textarea:focus, .field select:focus, .bot-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); outline: none; }
+@media (max-width: 560px) {
+  .trust-panel { grid-template-columns: 1fr; gap: 12px; }
+  .trust-panel > div { grid-template-columns: 36px 1fr; }
+  .trust-panel small { font-size: .76rem; }
+  .hero-copy .row .btn { flex: 1 1 100%; }
+  .band { padding: 18px; }
+}
+@media (hover: none) { .svc:hover { transform: none; box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .btn, .chip, .icon-btn, .bot-chip, .svc { transition: none; } }
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="splash" id="splash" aria-hidden="true"><div class="splash-in"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B7A4A"/><path d="M41.9,22.1 A14,14 0 1 0 41.9,41.9" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><circle cx="45" cy="32" r="3.6" fill="#F2B31B"/></svg><b>Campus Desk</b><small>MASENO UNIVERSITY</small><i></i></div></div>
 <script>try{if(sessionStorage.getItem("cd_splash")){document.getElementById("splash").hidden=true}else{sessionStorage.setItem("cd_splash","1")}}catch(e){}</script>
 
@@ -357,6 +393,11 @@ details.acc ul { margin: 0; padding-left: 18px; display: flex; flex-direction: c
     </div>
     <img class="hero-img" data-img="hero" alt="Campus Desk on a phone: pick a service such as a CV, poster or logo and order on WhatsApp" width="720" height="720">
   </div>
+  <div class="trust-panel" aria-label="How Campus Desk works">
+    <div><span class="trust-icon" aria-hidden="true">₭</span><b>Clear starting prices</b><small>Final quote confirmed before payment</small></div>
+    <div><span class="trust-icon" aria-hidden="true">✓</span><b>Order confirmation</b><small>Keep your reference number</small></div>
+    <div><span class="trust-icon" aria-hidden="true">↗</span><b>WhatsApp support</b><small>Discuss details and share files</small></div>
+  </div>
 
   <div class="stack">
     <div class="section-head"><p class="eyebrow">Popular right now</p><h2>Most requested services</h2></div>
@@ -399,7 +440,8 @@ details.acc ul { margin: 0; padding-left: 18px; display: flex; flex-direction: c
     <div class="field"><label for="svc-search">Search services</label><input type="search" id="svc-search" placeholder="Try: logo, CV, poster, website"></div>
     <div class="hscroll" id="svc-cats" role="group" aria-label="Filter by category"></div>
   </div>
-  <div class="grid" id="svc-grid"></div>
+  <p class="muted result-count" id="svc-count" aria-live="polite"></p>
+  <div class="grid" id="svc-grid" aria-live="polite"></div>
   <p class="muted" id="svc-empty" hidden>No services match your search. Try a different word or choose All.</p>
   <div class="note">We help you write, design and format your own work. We do not write graded assignments or exams.</div>
 </section>
@@ -466,7 +508,7 @@ details.acc ul { margin: 0; padding-left: 18px; display: flex; flex-direction: c
     <div class="stack" id="my-orders"></div>
     <div><button type="button" class="btn ghost sm" id="my-clear">Remove these from this phone</button></div>
   </div>
-  <div class="note">Status updates are published by Campus Desk. If your order is not showing yet, message us on WhatsApp and we will update it.</div>
+  <div class="note">Tracking displays the latest status published by Campus Desk. This static website cannot retrieve private order records automatically. If your order is not showing yet, message us on WhatsApp and include your reference number.</div>
 </section>
 
 <!-- CV MAKER -->
@@ -583,13 +625,13 @@ details.acc ul { margin: 0; padding-left: 18px; display: flex; flex-direction: c
 <!-- OWNER -->
 <section class="view" id="view-owner" aria-label="Owner desk">
   <div class="section-head"><p class="eyebrow">Owner desk</p><h1 style="font-size:clamp(1.7rem,6vw,2.4rem)">Manage your orders</h1>
-    <p class="muted">Private notebook for the owner. It stores orders on this phone only.</p></div>
+    <p class="muted">A local notebook for organising orders on this browser. It does not sync across devices and is not a secure, server-backed admin system.</p></div>
   <div class="card stack" id="own-lock" style="max-width:480px">
     <p id="own-lock-msg"></p>
     <div class="field"><label for="own-pin">PIN (4 to 8 digits)</label><input type="password" id="own-pin" inputmode="numeric" autocomplete="off" maxlength="8"></div>
     <button type="button" class="btn" id="own-unlock">Unlock</button>
     <p class="status" id="own-lock-status" role="status"></p>
-    <div class="note">This PIN only hides the page on this phone. It is not strong security. Do not store anything here you cannot afford to lose, and use Backup often.</div>
+    <div class="note">Important: this PIN is only a privacy screen. Orders are stored in this browser's local storage, not on a secure server. Someone with browser or device access may be able to view or change them. Do not use this as the only customer record, do not store sensitive documents here, and export backups regularly.</div>
   </div>
   <div class="stack-lg" id="own-app" hidden>
     <div class="row" style="justify-content:space-between"><h2 style="font-size:1.2rem">Overview</h2><button type="button" class="btn ghost sm" id="own-lockbtn">Lock</button></div>
@@ -791,6 +833,7 @@ window.CD_IMG = {"cv": "data:image/webp;base64,UklGRlajAABXRUJQVlA4IEqjAAAQqgKdA
       g.appendChild(serviceCard(s)); n++;
     });
     $("svc-empty").hidden = n > 0;
+    $("svc-count").textContent = n + (n === 1 ? " service found" : " services found");
   }
   function buildServiceFilters() {
     var box = $("svc-cats"); box.textContent = "";
@@ -824,9 +867,10 @@ window.CD_IMG = {"cv": "data:image/webp;base64,UklGRlajAABXRUJQVlA4IEqjAAAQqgKdA
 
   /* ================= Portfolio ================= */
   function folioItem(p) {
-    var f = el("figure"); var im = el("img"); im.src = imgSrc(p.k); im.alt = "Sample: " + p.t; im.loading = "lazy";
+    var f = el("figure"); f.tabIndex = 0; f.setAttribute("role", "button"); f.setAttribute("aria-label", "View larger sample: " + p.t); var im = el("img"); im.src = imgSrc(p.k); im.alt = "Sample: " + p.t; im.loading = "lazy";
     f.appendChild(im); var c = el("figcaption"); c.appendChild(el("span", "", p.t)); c.appendChild(el("span", "pill", "Sample")); f.appendChild(c);
-    f.addEventListener("click", function () { $("lb-img").src = imgSrc(p.k); $("lb-img").alt = p.t; $("lightbox").hidden = false; }); return f;
+    function openSample() { $("lb-img").src = imgSrc(p.k); $("lb-img").alt = p.t; $("lightbox").hidden = false; $("lb-close").focus(); }
+    f.addEventListener("click", openSample); f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSample(); } }); return f;
   }
   var folioCat = "All";
   function renderFolio() {
@@ -1070,7 +1114,13 @@ window.CD_IMG = {"cv": "data:image/webp;base64,UklGRlajAABXRUJQVlA4IEqjAAAQqgKdA
       var det = document.createElement("details"); det.className = "acc"; var sm = el("summary", "", "Payments (" + (o.payments || []).length + ")"); det.appendChild(sm); var bd = el("div", "body");
       (o.payments || []).forEach(function (p) { bd.appendChild(el("p", "", p.date + " · " + money(p.amount) + " · " + (p.method || "M-Pesa") + (p.note ? " · " + p.note : ""))); });
       var pr = el("div", "row"), amt = el("input"); amt.type = "number"; amt.min = "0"; amt.placeholder = "Amount (KSh)"; amt.setAttribute("aria-label", "Payment amount for " + o.ref); amt.style.width = "150px"; amt.inputMode = "numeric";
-      var add = el("button", "btn sm", "Add payment"); add.type = "button"; add.addEventListener("click", function () { var v = Number(amt.value); if (!(v > 0)) return; var all = orders(); all.forEach(function (x) { if (x.ref === o.ref) { x.payments = (x.payments || []).concat([{ amount: v, date: today(), method: "M-Pesa" }]); } }); saveOrders(all); renderOwner(); });
+      var add = el("button", "btn sm", "Record payment"); add.type = "button"; add.addEventListener("click", function () {
+        var v = Number(amt.value), balance = Math.max(0, Number(o.price || 0) - paid(o));
+        if (!Number.isFinite(v) || !(v > 0)) { amt.focus(); return; }
+        if (o.price != null && v > balance) { say($("own-add-status"), "That amount is greater than the recorded balance of " + money(balance) + ".", true); return; }
+        if (!window.confirm("Record " + money(v) + " as a payment received for " + o.ref + "? Only record money you have independently confirmed.")) return;
+        var all = orders(); all.forEach(function (x) { if (x.ref === o.ref) { x.payments = (x.payments || []).concat([{ amount: v, date: today(), method: "M-Pesa" }]); } }); saveOrders(all); renderOwner();
+      });
       pr.appendChild(amt); pr.appendChild(add); bd.appendChild(pr); det.appendChild(bd); c.appendChild(det); box.appendChild(c);
     });
   }
