@@ -1,0 +1,9 @@
+{
+  "_help": "Edit this file on GitHub to update customer order statuses. Only references and statuses belong here. Never add names or phone numbers.",
+  "orders": {
+    "CD-EXAMPL": {
+      "status": "In Progress",
+      "updated": "2026-12-01"
+    }
+  }
+}
